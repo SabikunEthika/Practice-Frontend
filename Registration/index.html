@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Aspire Internship Program</title>
 </head>
 
@@ -12,9 +13,9 @@
         <nav>
             <strong>Aspire Internship</strong>
             <div>
-                <a href="#">Home </a>
-                <a href="#"> About</a>
-                <a href="" #>Apply</a>
+                <a href="#">Home</a>
+                <a href="#about">About</a>
+                <a href="#apply">Apply</a>
             </div>
         </nav>
     </header>
@@ -22,13 +23,34 @@
         <section id="about">
             <h1>START YOUR INTERNSHIP JOURNEY</h1>
             <p>Learn,Practice and build your career</p>
-        </section id="apply">
-        <h2>Registration Form</h2>
+        </section>
+        <section id="benefits">
+            <h2>Program Benefits</h2>
 
-        <section>
+            <div class="benefits-grid">
+                <article class="benefit-card">
+                    <h3>Practical Experience</h3>
+                    <p>Work on real-world projects.</p>
+                </article>
+
+                <article class="benefit-card">
+                    <h3>Mentorship</h3>
+                    <p>Learn from experienced professionals.</p>
+                </article>
+
+                <article class="benefit-card">
+                    <h3>Career Growth</h3>
+                    <p>Develop professional skills.</p>
+                </article>
+            </div>
+        </section>
+        <section id="apply">
+            <h2>Registration Form</h2>
+
+
             <form>
                 <div><label for="name">Full Name</label>
-                    <input type="'text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" required>
                 </div>
                 <div> <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" required>
