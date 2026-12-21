@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple JavaScript task manager for organizing daily tasks.">
+
+    <title>Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>Task Manager</h1>
+            <p>Organize your daily tasks.</p>
+        </header>
+
+        <!-- Add Task Form -->
+        <form id="taskForm">
+            <label for="taskInput">New Task</label>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter a new task..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="add-btn">
+                    Add Task
+                </button>
+            </div>
+        </form>
+
+        <!-- Task Statistics -->
+        <section class="statistics" aria-label="Task statistics">
+
+            <div class="stat-card">
+                <h2 id="totalCount">0</h2>
+                <p>Total</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="completedCount">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="pendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+
+        </section>
+
+        <!-- Task Filter -->
+        <div class="filter-section">
+            <label for="taskFilter">Filter Tasks</label>
+
+            <select id="taskFilter">
+                <option value="all">All Tasks</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+            </select>
+        </div>
+
+        <!-- Task List -->
+        <section aria-label="Task list">
+            <ul id="taskList"></ul>
+            <p id="emptyMessage" aria-live="polite">
+                No tasks to display.
+            </p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Sabikun Alam</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
