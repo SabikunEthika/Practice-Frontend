@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.light {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.dark {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+/* Navbar and form */
+
+nav, form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav {
+    justify-content: space-between;
+}
+
+form {
+    margin: 24px 0;
+}
+
+/* Input and button */
+
+input, button {
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input {
+    width: 240px;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* User cards */
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.user-card {
+    border: 1px solid gray;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .user-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .user-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: inherit;
+}
+
+.nav-links a {
+    text-decoration: none;
+}
+
+.nav-links a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.home {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.add-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 450px;
+}
+
+.user-card a {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.dark .error {
+    color: #fca5a5;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #94a3b8;
+}
