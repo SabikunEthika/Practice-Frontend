@@ -1,6 +1,18 @@
 import { useParams, Link } from "react-router";
+import type { User } from "../types/user";
 
-function UserDetails({ users, loading, error }) {
+interface UserDetailsProps {
+    users: User[];
+    loading: boolean;
+    error: string;
+}
+
+function UserDetails({
+    users,
+    loading,
+    error
+}: UserDetailsProps) {
+
     const { id } = useParams();
 
     const user = users.find(

@@ -4,7 +4,13 @@ import { ThemeContext } from "../context/ThemeContext";
 import Navbar from "../components/Navbar";
 
 function MainLayout() {
-    const { theme } = useContext(ThemeContext);
+    const context = useContext(ThemeContext);
+
+    if (!context) {
+        return null;
+    }
+
+    const { theme } = context;
 
     return (
         <div className={`app ${theme}`}>

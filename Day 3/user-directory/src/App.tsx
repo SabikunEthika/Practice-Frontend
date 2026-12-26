@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router";
 
 import { ThemeContext } from "./context/ThemeContext";
+import type { Theme } from "./context/ThemeContext";
+
+import type { User, UserFormData } from "./types/user";
 
 import MainLayout from "./layouts/MainLayout";
 import UsersLayout from "./layouts/UsersLayout";
@@ -15,12 +18,13 @@ import NotFound from "./pages/NotFound";
 import { getUsers } from "./services/userService";
 
 function App() {
-    const [apiUsers, setApiUsers] = useState([]);
-    const [addedUsers, setAddedUsers] = useState([]);
+
+    const [apiUsers, setApiUsers] = useState<User[]>([]);
+    const [addedUsers, setAddedUsers] = useState<User[]>([]);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [theme, setTheme] = useState("light");
+    const [theme, setTheme] = useState<Theme>("light");
     const [retry, setRetry] = useState(0);
 
     useEffect(() => {
@@ -36,9 +40,12 @@ function App() {
 
             } catch (error) {
                 if (active) {
-                    setError(error.message);
+                    if (error instanceof Error) {
+                        setError(error.message);
+                    } else {
+                        setError("Something went wrong.");
+                    }
                 }
-
             } finally {
                 if (active) {
                     setLoading(false);
@@ -66,7 +73,7 @@ function App() {
         setRetry(prev => prev + 1);
     }
 
-    function addUser(formData) {
+    function addUser(formData: UserFormData) {
         setAddedUsers(prev => [
             ...prev,
             {
@@ -76,7 +83,7 @@ function App() {
         ]);
     }
 
-    const users = [...apiUsers, ...addedUsers];
+    const users: User[] = [...apiUsers, ...addedUsers];
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme }}>

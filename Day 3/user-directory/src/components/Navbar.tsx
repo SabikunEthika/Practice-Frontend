@@ -3,7 +3,13 @@ import { NavLink } from "react-router";
 import { ThemeContext } from "../context/ThemeContext";
 
 function Navbar() {
-    const { theme, toggleTheme } = useContext(ThemeContext);
+    const context = useContext(ThemeContext);
+
+    if (!context) {
+        return null;
+    }
+
+    const { theme, toggleTheme } = context;
 
     return (
         <nav>

@@ -1,8 +1,16 @@
 import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { useNavigate } from "react-router";
 
-function AddUser({ onAddUser }) {
-    const [formData, setFormData] = useState({
+import type { UserFormData } from "../types/user";
+
+interface AddUserProps {
+    onAddUser: (formData: UserFormData) => void;
+}
+
+function AddUser({ onAddUser }: AddUserProps) {
+
+    const [formData, setFormData] = useState<UserFormData>({
         name: "",
         email: "",
         phone: ""
@@ -12,7 +20,7 @@ function AddUser({ onAddUser }) {
 
     const navigate = useNavigate();
 
-    function handleChange(event) {
+    function handleChange(event: ChangeEvent<HTMLInputElement>) {
         const { name, value } = event.target;
 
         setFormData(prev => ({
@@ -23,7 +31,7 @@ function AddUser({ onAddUser }) {
         setError("");
     }
 
-    function handleSubmit(event) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         if (formData.name.trim().length < 3) {

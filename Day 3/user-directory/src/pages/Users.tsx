@@ -1,9 +1,23 @@
 import { useState, useRef } from "react";
 import UserCard from "../components/UserCard";
+import type { User } from "../types/user";
 
-function Users({ users, loading, error, retryRequest }) {
+interface UsersProps {
+    users: User[];
+    loading: boolean;
+    error: string;
+    retryRequest: () => void;
+}
+
+function Users({
+    users,
+    loading,
+    error,
+    retryRequest
+}: UsersProps) {
+
     const [search, setSearch] = useState("");
-    const searchRef = useRef(null);
+    const searchRef = useRef<HTMLInputElement>(null);
 
     const filteredUsers = users.filter(user =>
         user.name.toLowerCase().includes(
@@ -14,6 +28,7 @@ function Users({ users, loading, error, retryRequest }) {
     return (
         <>
             <form onSubmit={event => event.preventDefault()}>
+
                 <label htmlFor="search">
                     Search Users
                 </label>
@@ -32,11 +47,15 @@ function Users({ users, loading, error, retryRequest }) {
                     type="button"
                     onClick={() => {
                         setSearch("");
-                        searchRef.current.focus();
+
+                        if (searchRef.current) {
+                            searchRef.current.focus();
+                        }
                     }}
                 >
                     Clear
                 </button>
+
             </form>
 
             {loading && <p>Loading users...</p>}

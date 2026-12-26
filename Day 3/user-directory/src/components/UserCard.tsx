@@ -1,6 +1,11 @@
 import { Link } from "react-router";
+import type { User } from "../types/user";
 
-function UserCard({ user }) {
+interface UserCardProps {
+    user: User;
+}
+
+function UserCard({ user }: UserCardProps) {
     return (
         <article className="user-card">
             <h2>{user.name}</h2>
